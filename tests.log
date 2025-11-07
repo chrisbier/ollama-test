@@ -1,0 +1,338 @@
+Description:
+    Setup a basic tool to call the NWS for a JSON formatted forecast and see what each model makes of it.
+
+Hardware:
+    Thinkpad Laptop P1 Gen 6
+    Nvidia RTX 2000 Ada
+
+Methodology:
+  Running the same script and output with each model. Waited for each model to unload from ollama before running the next.
+
+Fastest:
+  llama3.2:3b
+
+Models with Tool capability:
+    qwen2.5-coder:7b
+        tools
+    gpt-oss:20b
+        tools
+    qwen3:14b
+        tools
+    qwen3:4b
+        tools
+    llama3.1:8b
+        tools
+    llama3.2:3b
+        tools
+    llama3.3:latest
+        tools
+    mistral-nemo:12b
+        tools
+
+With Firefox Running and everything running:
+    Model: gpt-oss:20b
+    Time:
+        real	1m35.935s
+        user	0m0.313s
+        sys	0m0.037s
+    Output:
+        The current forecast for **Kansas City** (today) shows a high of **54 °F**. It’s expected to be rainy with a 100 % chance of precipitation. If you’re heading out, keep an eye on the forecast for any updates—especially the evening drop to about **45 °F** with continued rain. Let me know if you’d like a more detailed forecast or a different time frame!
+
+    Model: qwen3:14b
+    Time:
+        real	7m47.323s
+        user	0m0.313s
+        sys	0m0.038s
+    Output:
+        The current temperature in Kansas City is not explicitly provided in the forecast data. However, here's the weather outlook for today and tonight:
+
+        **Today (October 28):**
+        - **High:** 54°F (expected in the afternoon)
+        - **Conditions:** Rain showers likely, with winds up to 10 mph.
+
+        **Tonight (October 28):**
+        - **Low:** 44°F
+        - **Conditions:** Showers may continue, with winds decreasing to 7 mph.
+
+        For the most accurate current temperature, consider checking a real-time weather service or app. Let me know if you'd like further details about the forecast! 🌦️
+
+    Model: llama3.1:8b
+    Time:
+        real	0m14.509s
+        user	0m0.255s
+        sys	0m0.043s
+    Output:
+        The current temperature in Kansas City is 54°F. There is a chance of rain showers throughout the day, with a high near 54 and north wind 6 to 17 mph, with gusts as high as 33 mph. Chance of precipitation is 90%. New rainfall amounts between a quarter and half of an inch possible.
+
+    Model: mistral-nemo:12b
+    Time:
+        real	0m16.255s
+        user	0m0.265s
+        sys	0m0.046s
+    Output:
+        The current temperature in Kansas City is 54°F (12°C).
+
+    Model: mistral:latest
+    Time:
+        real	0m36.245s
+        user	0m0.270s
+        sys	0m0.044s
+    Output:
+        The current temperature in Kansas City is 54 degrees Fahrenheit (12.2 degrees Celsius) as of 9:00 AM on October 28th. There is a chance of rain showers throughout the day with winds blowing from the north at speeds between 1 to 17 mph. The temperature is expected to drop to 44 degrees Fahrenheit (6.7 degrees Celsius) tonight, with heavy rain showers and winds blowing from the north northwest at speeds between 20 to 23 mph.
+
+    Model: qwen3:4b
+    Time:
+        real	0m19.525s
+        user	0m0.276s
+        sys	0m0.052s
+    Output:
+    Okay, let's see. The user asked for the temperature in Kansas City. I called the get_temperature_nws function with city set to "Kansas City". The tool response came back with a GeoJSON object containing forecast periods.
+
+    First, I need to extract the current temperature. Looking at the response, the 'periods' array has multiple entries. The first period is 'Today' with a temperature of 54°F. The user is asking for the current temperature, so today's forecast is probably the current one.
+
+    Wait, the response shows that the current time is 2025-10-28T15:56:25+00:00 (as per 'generatedAt'). The 'Today' period starts at 2025-10-28T10:00:00-05:00 and ends at 18:00:00-05:00. Since the current time is 15:56, that's within the 'Today' period. So the current temperature is 54°F.
+
+    I should check if there's any other period that's more relevant, but the first period is today and it's the current day. The answer should be 54 degrees Fahrenheit. Let me make sure there's no other data point. The response has 'temperature' as 54 in the first period. So the answer is 54°F.
+    </think>
+
+    The current temperature in Kansas City is **54°F** today, with rain showers expected and a high near 54°F. The chance of precipitation is 90%, and winds will be 1 to 17 mph from the north.
+
+    Model: llama3.2:3b
+    Time:
+        real	0m7.333s
+        user	0m0.313s
+        sys	0m0.043s
+    Output:
+        The current temperature in Kansas City is not directly provided by the API response. However, according to the forecast data, the high temperatures for the next few days are:
+
+        * Today: 54°F
+        * Tonight: 44°F
+        * Wednesday: 53°F
+        * Thursday: 55°F
+        * Friday: 56°F
+
+        Please note that these temperatures are subject to change and may not be current. For more up-to-date information, you can visit the official weather website of the National Weather Service (NWS) for Kansas City.
+
+    Model: llama3.3:latest
+    Time:
+        real	2m18.778s
+        user	0m0.262s
+        sys	0m0.129s
+    Output:
+        The current temperature in Kansas City is 54°F.
+
+    Model: qwen3:8b
+    Time:
+        real	1m28.830s
+        user	0m0.259s
+        sys	0m0.049s
+    Output:
+        The current temperature in Kansas City for today is 54°F. There are rain showers expected with a 90% chance of precipitation. The wind is blowing at 3 to 17 mph, with gusts up to 33 mph.
+
+Without Firefox Running. Zed running everything else running:
+    Model: qwen3:8b
+    Time:
+        real	0m8.004s
+        user	0m0.268s
+        sys	0m0.048s
+    Output:
+        The current temperature in Kansas City for this afternoon is **55°F**, with rain showers expected. The temperature is expected to drop to around **50°F** in the afternoon. The wind is blowing from the northwest at **10 to 14 mph**, with gusts up to **33 mph**. There's a **90% chance of precipitation**, and new rainfall amounts between a quarter and half an inch are possible.
+
+    Model: llama3.2:3b
+    Time:
+        real	0m6.469s
+        user	0m0.260s
+        sys	0m0.052s
+    Output:
+    The current temperature in Kansas City is not provided in the given output. However, based on the forecast, the high temperatures for the next few days are:
+
+    * Today: 55°F
+    * Tonight: 44°F
+    * Wednesday: 53°F
+    * Thursday: 55°F
+    * Friday: 58°F
+    * Saturday: 53°F
+    * Sunday: 60°F
+
+    Please note that these temperatures are based on the forecast provided and may not reflect the current temperature.
+
+    Model: llama3.3:latest
+    Time:
+        real	2m25.194s
+        user	0m0.264s
+        sys	0m0.094s
+    Output:
+        The current temperature in Kansas City is not explicitly stated in the provided weather forecast. However, according to the forecast for "This Afternoon," the high temperature near 55°F is expected, with temperatures falling to around 50°F in the afternoon. For the most up-to-date and accurate temperature information, I recommend checking a reliable weather website or app.
+
+    Model: qwen3:4b
+    Time:
+        real	0m53.791s
+        user	0m0.226s
+        sys	0m0.097s
+    Output:
+    Okay, let's see. The user asked for the temperature in Kansas City. I called the get_temperature_nws function with the city as "Kansas City". The response from the tool is a JSON object with weather data.
+
+    First, I need to parse the response to find the current temperature. The response has a "periods" array. Each period has a "temperature" field. The first period is "This Afternoon" with a temperature of 55°F. Wait, but the user is asking for the current temperature. The tool response might be a forecast, not the current temp.
+
+    Wait, the API endpoint is for a forecast, so the current temperature might be in the first period. Let me check the response again. The "periods" array has 14 entries. The first one is "This Afternoon" starting at 2025-10-28T16:00:00. But the current time in the response's generatedAt is 2025-10-28T21:36:51+00:00. So the current time is 21:36, which is after the "This Afternoon" period (16:00-18:00). Hmm, maybe the current temperature is in the next period?
+
+    Wait, the tool response might be a forecast for the next few days. The user is asking for the current temperature, so I need to see which period is the current one. But the response shows the current time as 2025-10-28T21:36:51, which is after the "This Afternoon" period (16:00-18:00) and before "Tonight" (18:00-6:00 next day). Wait, the "Tonight" period starts at 18:00 on the same day. So the current time is 21:36, which is during the "Tonight" period. But the temperature for "Tonight" is 55°F? Wait, no. Let me check the numbers.
+
+    Wait, looking at the response:
+
+    The first period (This Afternoon) has temperature 55°F.
+
+    The second period (Tonight) has temperature 55°F? Wait no, let me check the data.
+
+    Wait, the response shows:
+
+    "periods": [
+      {
+        "name": "This Afternoon",
+        "temperature": 55,
+        "start": "2025-10-28T16:00:00",
+        "end": "2025-10-28T18:00:00"
+      },
+      {
+        "name": "Tonight",
+        "temperature": 55,
+        "start": "2025-10-28T18:00:00",
+        "end": "2025-10-29T06:00:00"
+      },
+      ...
+    ]
+
+    Wait, no, the temperatures might be different. Wait, the actual JSON data shows that the first period (This Afternoon) has temperature 55°F, and the next period (Tonight) has temperature 55°F? Wait, no, looking at the response:
+
+    In the tool response, the "temperature" field for the first period is 55, and for the second period (Tonight) it's 55? Wait, no, maybe I misread. Let me check the exact numbers.
+
+    Wait, the user's response has a JSON with "periods" as an array. Let me look at the first few entries.
+
+    The first period:
+
+    "name": "This Afternoon",
+    "temperature": 55,
+    "start": "2025-10-28T16:00:00",
+    "end": "2025-10-28T18:00:00"
+
+    Second period:
+
+    "name": "Tonight",
+    "temperature": 55,
+    "start": "2025-10-28T18:00:00",
+    "end": "2025-10-29T06:00:00"
+
+    Wait, that seems odd. But maybe it's a typo in the example data. Alternatively, perhaps the temperature for the current time is the first period's temperature, but the current time is after that period. Hmm.
+
+    Wait, the user is asking for the current temperature. The tool response is a forecast, so it's possible that the current temperature is the latest available forecast. However, the API might return the current temperature as part of the forecast. Alternatively, maybe the tool response includes the current temperature in the first period.
+
+    But in this case, the generatedAt time is 2025-10-28T21:36:51, which is after the "This Afternoon" period (ends at 18:00). So the current time is during the "Tonight" period. The "Tonight" period has a temperature of 55°F? Wait, no, looking at the data:
+
+    Wait, the second period (Tonight) has temperature 55? Wait, no, in the JSON provided, the second period's temperature is 55? Let me check the exact string.
+
+    In the user's response, the JSON has:
+
+    "periods": [
+      {
+        "name": "This Afternoon",
+        "temperature": 55,
+        "start": "2025-10-28T16:00:00",
+        "end": "2025-10-28T18:00:00"
+      },
+      {
+        "name": "Tonight",
+        "temperature": 55,
+        "start": "2025-10-28T18:00:00",
+        "end": "2025-10-29T06:00:00"
+      },
+      ...
+    ]
+
+    Wait, that's strange because the temperature is the same for two periods. But maybe in this example data, it's just a placeholder. Alternatively, perhaps the temperature for the current time is 55°F.
+
+    But the user is asking for the current temperature. Since the tool response is a forecast, perhaps the current temperature is the first period's temperature. However, given the time, it's after that period.
+
+    Alternatively, the tool might have a different structure. Let me think.
+
+    In the response, the "temperature" field for each period is the forecasted temperature for that time period. The current time (21:36) falls within the "Tonight" period, which starts at 18:00. So the current temperature would be the "Tonight" period's temperature, which is 55°F.
+
+    Wait, but in the JSON, the "Tonight" period has temperature 55? Let me check again.
+
+    Looking at the user's tool response:
+
+    The second entry in the periods array (index 1) is:
+
+    "name": "Tonight",
+    "temperature": 55,
+    "start": "2025-10-28T18:00:00",
+    "end": "2025-10-29T06:00:00"
+
+    So the temperature for tonight is 55°F. Since the current time is 21:36, which is during tonight, the current temperature is 55°F.
+
+    But wait, maybe the API returns the current temperature as part of the forecast. Alternatively, perhaps the tool response has a different structure. However, based on the provided data, the answer would be 55°F.
+
+    Wait, but the user might be expecting the current temperature, so the answer is 55 degrees Fahrenheit.
+
+    Wait, but in the response, the first period is "This Afternoon" with temperature 55, and the next period is "Tonight" with temperature 55. Maybe it's a typo in the example data, but according to the given JSON, the current temperature is 55°F.
+
+    So the answer is 55°F.
+    </think>
+
+    The current temperature in Kansas City is **55°F**. This forecast corresponds to the "Tonight" period (starting at 6:00 PM), which aligns with the current time of 9:36 PM based on the provided data.
+
+    **Answer:** 55°F
+
+    Model: qwen3:14b
+    Time:
+        real	3m5.860s
+        user	0m0.274s
+        sys	0m0.035s
+    Output:
+        The current temperature in Kansas City is 55°F. However, there is a 90% chance of rain showers, with temperatures expected to fall to around 50°F in the afternoon. Northwest winds are blowing at 10 to 14 mph, with gusts as high as 33 mph.
+
+    Model: llama3.1:8b
+    Time:
+        real	0m9.246s
+        user	0m0.236s
+        sys	0m0.037s
+    Output:
+        The current temperature in Kansas City is 55 degrees Fahrenheit.
+
+    Model: gpt-oss:20b
+    Time:
+        real	1m15.415s
+        user	0m0.267s
+        sys	0m0.044s
+    Output:
+    **Kansas City, MO – Current temperature**
+
+    - **This afternoon (now):** 55 °F
+      *Rain showers are expected, with a high near 55 °F and a chance of precipitation at 90 %.*
+
+    If you need the next forecast or more details (e.g., tomorrow’s outlook), just let me know!
+
+    Model: mistral-nemo:12b
+    Time:
+        real	0m16.106s
+        user	0m0.248s
+        sys	0m0.047s
+    Output:
+    The current temperature in Kansas City is approximately 55°F (13°C) with rain showers expected.
+
+    Model: mistral:latest
+    Time:
+        real	0m14.449s
+        user	0m0.280s
+        sys	0m0.041s
+    Output:
+    According to the data provided by the National Weather Service, the forecast for Kansas City, Missouri shows rain showers this afternoon and tonight with temperatures ranging from 55°F in the afternoon to 44°F tonight. There is a high chance of precipitation (90%). The wind speed ranges between 10-14 mph and 16-21 mph.
+
+Process VRAM usage:
+1455MiB firefox
+1000MiB Xorg
+ 349MiB slack
+ 218MiB akonadi_sendlater_agent
+ 128MiB Zed
+
+Notes:
+- Obviously faster if it can fit the whole model into VRAM.
